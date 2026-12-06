@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy-950: #061428;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12294a;
+  --color-navy-700: #1c3a63;
+  --color-navy-100: #e3e9f2;
+  --color-teal-700: #0b7a70;
+  --color-teal-600: #0f9488;
+  --color-teal-500: #14b8a6;
+  --color-teal-100: #d5f5f0;
+  --color-teal-50: #ecfbf8;
+  --color-mist: #f3f5f8;
+  --color-line: #e2e7ee;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-white text-navy-900 antialiased; }
+
+@utility container-x { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility eyebrow { @apply text-xs font-semibold tracking-[0.18em] text-teal-600 uppercase; }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-teal-600 text-white shadow-sm shadow-teal-900/20 hover:-translate-y-0.5 hover:bg-teal-700; }
+@utility btn-navy { @apply btn bg-navy-900 text-white hover:-translate-y-0.5 hover:bg-navy-800; }
+@utility btn-ghost { @apply btn border border-line bg-white text-navy-900 hover:border-navy-700/30 hover:bg-mist; }
+
+@utility field { @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-navy-900 outline-none transition placeholder:text-navy-700/40 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/15; }
+@utility label { @apply mb-1.5 block text-xs font-semibold text-navy-700; }
+
+@utility chip { @apply inline-flex items-center gap-1 rounded-full bg-mist px-2.5 py-1 text-xs font-medium text-navy-700; }
+@utility card { @apply rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(11,31,58,0.04),0_8px_24px_-12px_rgba(11,31,58,0.12)]; }
+
+.locked-blur { filter: blur(7px) saturate(0.85); user-select: none; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
